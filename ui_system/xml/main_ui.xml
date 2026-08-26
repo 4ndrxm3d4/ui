@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+  Sistema de UI inspirado no Farming Simulator (Giants Software)
+  Este arquivo define a estrutura da interface do usuário usando XML
+-->
+
+<UI>
+    <!-- Configurações Globais -->
+    <Settings>
+        <Resolution width="1920" height="1080"/>
+        <ScaleFactor value="1.0"/>
+        <FontFamily path="assets/fonts/arial.ttf"/>
+    </Settings>
+
+    <!-- Tela Principal do Jogo de Simulação -->
+    <Screen id="mainGameScreen" visible="true">
+        
+        <!-- HUD - Heads Up Display -->
+        <HUD position="0,0" size="1920,1080">
+            
+            <!-- Barra Superior: Dinheiro e Tempo -->
+            <Panel id="topBar" position="0,0" size="1920,80" color="#AA000000">
+                <Text id="moneyDisplay" position="20,20" size="300,40" 
+                      text="$ 150.000" fontSize="24" color="#FFFFFF"/>
+                <Text id="timeDisplay" position="1600,20" size="300,40" 
+                      text="Dia 1 - 08:00" fontSize="24" color="#FFFFFF"/>
+            </Panel>
+
+            <!-- Menu Lateral Esquerdo: Ações Rápidas -->
+            <Panel id="leftMenu" position="0,80" size="200,500" color="#BB000000">
+                <Button id="btnInventory" position="10,10" size="180,50" 
+                        text="Inventário" onClick="openInventory"/>
+                <Button id="btnShop" position="10,70" size="180,50" 
+                        text="Loja" onClick="openShop"/>
+                <Button id="btnStats" position="10,130" size="180,50" 
+                        text="Estatísticas" onClick="openStats"/>
+                <Button id="btnSettings" position="10,190" size="180,50" 
+                        text="Opções" onClick="openSettings"/>
+            </Panel>
+
+            <!-- Área Central: Informações do Veículo/Equipamento -->
+            <Panel id="vehicleInfo" position="860,900" size="1000,150" 
+                   color="#CC000000" visible="false">
+                <Text id="vehicleName" position="20,10" size="400,30" 
+                      text="Trator John Deere" fontSize="20" color="#FFFF00"/>
+                <ProgressBar id="fuelBar" position="20,50" size="300,20" 
+                             currentValue="75" maxValue="100" color="#00FF00"/>
+                <Text id="fuelText" position="330,50" size="100,20" 
+                      text="75%" fontSize="16" color="#FFFFFF"/>
+                <ProgressBar id="healthBar" position="20,80" size="300,20" 
+                             currentValue="100" maxValue="100" color="#00FF00"/>
+                <Text id="healthText" position="330,80" size="100,20" 
+                      text="100%" fontSize="16" color="#FFFFFF"/>
+            </Panel>
+
+            <!-- Menu Inferior Direito: Ferramentas -->
+            <Panel id="toolsMenu" position="1720,880" size="200,200" 
+                   color="#BB000000">
+                <Button id="tool1" position="10,10" size="60,60" 
+                        icon="assets/icons/plow.png" onClick="selectTool1"/>
+                <Button id="tool2" position="80,10" size="60,60" 
+                        icon="assets/icons/seeder.png" onClick="selectTool2"/>
+                <Button id="tool3" position="10,80" size="60,60" 
+                        icon="assets/icons/harvester.png" onClick="selectTool3"/>
+                <Button id="tool4" position="80,80" size="60,60" 
+                        icon="assets/icons/trailer.png" onClick="selectTool4"/>
+            </Panel>
+
+        </HUD>
+
+        <!-- Janela Modal: Inventário -->
+        <Window id="inventoryWindow" position="460,240" size="1000,600" 
+                color="#DD000000" visible="false" draggable="true">
+            <TitleBar position="0,0" size="1000,50" color="#FF666600">
+                <Text position="20,15" size="200,20" text="Inventário" 
+                      fontSize="22" color="#FFFFFF"/>
+                <Button id="btnCloseInventory" position="950,10" size="40,30" 
+                        text="X" onClick="closeInventory"/>
+            </TitleBar>
+            <Content position="0,50" size="1000,550">
+                <List id="inventoryList" position="10,10" size="980,530" 
+                      itemHeight="50"/>
+            </Content>
+        </Window>
+
+        <!-- Janela Modal: Loja -->
+        <Window id="shopWindow" position="360,140" size="1200,800" 
+                color="#DD000000" visible="false" draggable="true">
+            <TitleBar position="0,0" size="1200,50" color="#FF006600">
+                <Text position="20,15" size="200,20" text="Loja de Equipamentos" 
+                      fontSize="22" color="#FFFFFF"/>
+                <Button id="btnCloseShop" position="1150,10" size="40,30" 
+                        text="X" onClick="closeShop"/>
+            </TitleBar>
+            <Content position="0,50" size="1200,750">
+                <TabContainer position="10,10" size="1180,730">
+                    <Tab id="tractorsTab" title="Tratores"/>
+                    <Tab id="harvestersTab" title="Colheitadeiras"/>
+                    <Tab id="toolsTab" title="Ferramentas"/>
+                </TabContainer>
+            </Content>
+        </Window>
+
+    </Screen>
+
+    <!-- Tela de Menu Principal -->
+    <Screen id="mainMenuScreen" visible="false">
+        <Background image="assets/images/menu_bg.jpg"/>
+        <Panel position="760,340" size="400,400" color="#AA000000">
+            <Image position="100,20" size="200,100" source="assets/images/logo.png"/>
+            <Button id="btnPlay" position="100,150" size="200,50" 
+                    text="Jogar" fontSize="24" onClick="startGame"/>
+            <Button id="btnLoadGame" position="100,210" size="200,50" 
+                    text="Carregar Jogo" fontSize="24" onClick="loadGame"/>
+            <Button id="btnOptions" position="100,270" size="200,50" 
+                    text="Opções" fontSize="24" onClick="showOptions"/>
+            <Button id="btnQuit" position="100,330" size="200,50" 
+                    text="Sair" fontSize="24" onClick="quitGame"/>
+        </Panel>
+    </Screen>
+
+</UI>
